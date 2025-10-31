@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RentalMobil.ID — Sewa Mobil Terbaik & Termurah</title>
+    <link rel="icon" href="https://www.svgrepo.com/show/429491/car-police-security.svg" type="image/png">
+    <style>
+        /* === RESET & FONT === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+        }
+
+        /* === HEADER === */
+        header {
+            background: #2b2d42;
+            color: #fff;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header h1 {
+            font-size: 1.5em;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #ef233c;
+        }
+
+        /* === HAMBURGER MENU === */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8em;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-wrap: wrap;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                width: 100%;
+                display: none;
+            }
+
+            nav.active {
+                display: block;
+            }
+
+            nav ul {
+                flex-direction: column;
+                background: #2b2d42;
+                width: 100%;
+                margin-top: 10px;
+                border-top: 1px solid #444;
+            }
+
+            nav ul li {
+                text-align: center;
+                padding: 12px 0;
+            }
+
+            nav a {
+                display: block;
+                width: 100%;
+            }
+
+            nav ul {
+                transition: all 0.3s ease-in-out;
+            }
+
+            nav.active ul {
+                animation: fadeIn 0.3s ease-in-out;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(-10px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        }
+
+        /* === HERO SECTION === */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            flex-direction: column;
+            padding: 0 20px;
+        }
+
+        .hero h2 {
+            font-size: 2.5em;
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        .hero p {
+            margin-top: 15px;
+            font-size: 1.2em;
+            background-color: rgba(0, 0, 0, 0.4);
+            padding: 8px 15px;
+            border-radius: 8px;
+        }
+
+        .btn {
+            margin-top: 20px;
+            background: #ef233c;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #d90429;
+        }
+
+        /* === KATALOG MOBIL === */
+        .cars {
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .cars h2 {
+            margin-bottom: 30px;
+            color: #2b2d42;
+        }
+
+        .car-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .car {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .car:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .car img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .car h3 {
+            margin: 15px;
+            font-size: 1.2em;
+        }
+
+        .car p {
+            margin: 0 15px 15px;
+            color: #666;
+        }
+
+        .car button {
+            margin: 10px 15px 20px;
+            background: #ef233c;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .car button:hover {
+            background: #d90429;
+        }
+
+        /* === FORM PEMESANAN === */
+        .form-section {
+            background: #edf2f4;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input,
+        select {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        form button {
+            background: #2b2d42;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+
+        form button:hover {
+            background: #ef233c;
+        }
+
+        /* === KONTAK SECTION === */
+        .contact {
+            background: #f8f9fa;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .contact h2 {
+            color: #2b2d42;
+            margin-bottom: 10px;
+        }
+
+        .contact p {
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .contact-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .contact-info {
+            flex: 1 1 300px;
+            text-align: left;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-info h3 {
+            color: #ef233c;
+            margin-bottom: 15px;
+        }
+
+        .contact-info p {
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 0.95em;
+        }
+
+        .contact-map {
+            flex: 1 1 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-form {
+            background: #edf2f4;
+            padding: 40px;
+            max-width: 600px;
+            margin: 0 auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-form h3 {
+            margin-bottom: 20px;
+            color: #2b2d42;
+        }
+
+        .contact-form form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 10px 12px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 1em;
+            resize: none;
+        }
+
+        .contact-form button {
+            background: #ef233c;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .contact-form button:hover {
+            background: #d90429;
+        }
+
+        @media (max-width: 768px) {
+            .contact-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .contact-info,
+            .contact-map {
+                width: 100%;
+            }
+        }
+
+        /* === FOOTER === */
+        footer {
+            background: #2b2d42;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>RentalMobil.ID</h1>
+
+        <!-- Tombol Hamburger -->
+        <div class="menu-toggle" id="menu-toggle">☰</div>
+
+        <!-- Navigasi -->
+        <nav id="nav-menu">
+            <ul>
+                <li><a href="#home">Beranda</a></li>
+                <li><a href="#cars">Daftar Mobil</a></li>
+                <li><a href="#form">Pesan</a></li>
+                <li><a href="#contact">Kontak</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <h2>Sewa Mobil Impianmu dengan Mudah!</h2>
+        <p>Pilih mobil terbaik untuk perjalanan Anda, harga terjangkau & pelayanan terbaik.</p>
+        <button class="btn" onclick="document.querySelector('#cars').scrollIntoView({behavior:'smooth'})">Lihat
+            Mobil</button>
+    </section>
+
+    <section class="cars" id="cars">
+        <h2>Daftar Mobil Tersedia</h2>
+        <div class="car-list">
+            <div class="car">
+                <img src="https://img.icarcdn.com/mobil123-news/body/000000372901_4577f913_7019_4d94_9c36_ab34f073f0bb.jpg"
+                    alt="Avanza">
+                <h3>Toyota Avanza</h3>
+                <p>Mulai dari Rp350.000/hari</p>
+                <button>Pesan Sekarang</button>
+            </div>
+            <div class="car">
+                <img src="https://www.hondamitra.com/media/products/2022-05/E_CVT-01_AbOVXU1.png" alt="Honda HRV">
+                <h3>Honda HR-V</h3>
+                <p>Mulai dari Rp500.000/hari</p>
+                <button>Pesan Sekarang</button>
+            </div>
+            <div class="car">
+                <img src="https://d1g6w7sntckt92.cloudfront.net/public/images/car_variant_image/rBkOgiScAGtmw9iYsrOXUYvDjHOfCZzqDVTRA40w.png"
+                    alt="Fortuner">
+                <h3>Toyota Fortuner</h3>
+                <p>Mulai dari Rp700.000/hari</p>
+                <button>Pesan Sekarang</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section" id="form">
+        <h2>Form Pemesanan</h2>
+        <form onsubmit="event.preventDefault(); alert('Terima kasih, pesanan Anda telah dikirim!')">
+            <input type="text" placeholder="Nama Lengkap" required>
+            <input type="tel" placeholder="Nomor Telepon" required>
+            <select required>
+                <option value="">Pilih Mobil</option>
+                <option value="Avanza">Toyota Avanza</option>
+                <option value="HRV">Honda HR-V</option>
+                <option value="Fortuner">Toyota Fortuner</option>
+            </select>
+            <input type="date" required>
+            <input type="number" placeholder="Durasi (hari)" required>
+            <button type="submit">Kirim Pemesanan</button>
+        </form>
+    </section>
+
+    <!-- === SECTION KONTAK === -->
+    <section class="contact" id="contact">
+        <h2>Hubungi Kami</h2>
+        <p>Butuh bantuan atau ingin konsultasi sewa? Tim kami siap membantu Anda!</p>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Informasi Kontak</h3>
+                <p><strong>📍 Alamat:</strong> Jl. Merdeka No. 45, Jakarta</p>
+                <p><strong>📞 Telepon:</strong> +62 896 4906 1105</p>
+                <p><strong>✉️ Email:</strong> info@rentalmobil.id</p>
+                <p><strong>🕒 Jam Operasional:</strong> 08.00 - 21.00 WIB</p>
+            </div>
+
+            <div class="contact-map">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d1398.363170550348!2d110.85470770563064!3d-7.5566183453997775!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e7a171f4a8fb6cd%3A0xe2cf8d111325bdd5!2sMasjid%20FEB%20UNS!5e0!3m2!1sid!2sid!4v1761881635147!5m2!1sid!2sid"
+                    width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer id="footer">
+        <p>© 2025 RentalMobil.ID | Dibuat oleh Wildan</p>
+    </footer>
+
+    <!-- === SCRIPT UNTUK MENU MOBILE === -->
+    <script>
+        const toggle = document.getElementById('menu-toggle');
+        const nav = document.getElementById('nav-menu');
+
+        toggle.addEventListener('click', () => {
+            nav.classList.toggle('active');
+            toggle.textContent = nav.classList.contains('active') ? '✖' : '☰';
+        });
+    </script>
+
+</body>
+
+</html>
